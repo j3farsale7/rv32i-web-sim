@@ -1,0 +1,9 @@
+build/
+dist/
+web/build/
+node_modules/
+test-results/
+*.vcd
+*.log
+.DS_Store
+emsdk/

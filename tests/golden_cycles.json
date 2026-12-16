@@ -1,0 +1,578 @@
+{
+ "branch_predictor.s/bp": {
+  "cycles": 2152,
+  "instret": 1676,
+  "mispredicts": 166,
+  "loadStalls": 142
+ },
+ "branch_predictor.s/nobp": {
+  "cycles": 2927,
+  "instret": 1763,
+  "mispredicts": 510,
+  "loadStalls": 142
+ },
+ "bubble_sort.s/bp": {
+  "cycles": 1687,
+  "instret": 1351,
+  "mispredicts": 68,
+  "loadStalls": 198
+ },
+ "bubble_sort.s/nobp": {
+  "cycles": 2063,
+  "instret": 1351,
+  "mispredicts": 256,
+  "loadStalls": 198
+ },
+ "crc32.s/bp": {
+  "cycles": 859,
+  "instret": 685,
+  "mispredicts": 69,
+  "loadStalls": 34
+ },
+ "crc32.s/nobp": {
+  "cycles": 1037,
+  "instret": 685,
+  "mispredicts": 158,
+  "loadStalls": 34
+ },
+ "fibonacci.s/bp": {
+  "cycles": 490920,
+  "instret": 410982,
+  "mispredicts": 39858,
+  "loadStalls": 220
+ },
+ "fibonacci.s/nobp": {
+  "cycles": 590170,
+  "instret": 410982,
+  "mispredicts": 89483,
+  "loadStalls": 220
+ },
+ "hello.s/bp": {
+  "cycles": 246,
+  "instret": 199,
+  "mispredicts": 3,
+  "loadStalls": 39
+ },
+ "hello.s/nobp": {
+  "cycles": 320,
+  "instret": 199,
+  "mispredicts": 40,
+  "loadStalls": 39
+ },
+ "pipeline_demo.s/bp": {
+  "cycles": 33,
+  "instret": 22,
+  "mispredicts": 4,
+  "loadStalls": 1
+ },
+ "pipeline_demo.s/nobp": {
+  "cycles": 33,
+  "instret": 22,
+  "mispredicts": 4,
+  "loadStalls": 1
+ },
+ "sieve.s/bp": {
+  "cycles": 45904,
+  "instret": 38940,
+  "mispredicts": 2043,
+  "loadStalls": 2876
+ },
+ "sieve.s/nobp": {
+  "cycles": 62614,
+  "instret": 38940,
+  "mispredicts": 10398,
+  "loadStalls": 2876
+ },
+ "rv32ui-add/bp": {
+  "cycles": 495,
+  "instret": 429,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-add/nobp": {
+  "cycles": 465,
+  "instret": 429,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-addi/bp": {
+  "cycles": 236,
+  "instret": 206,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-addi/nobp": {
+  "cycles": 224,
+  "instret": 206,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-and/bp": {
+  "cycles": 515,
+  "instret": 449,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-and/nobp": {
+  "cycles": 485,
+  "instret": 449,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-andi/bp": {
+  "cycles": 192,
+  "instret": 162,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-andi/nobp": {
+  "cycles": 180,
+  "instret": 162,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-auipc/bp": {
+  "cycles": 28,
+  "instret": 22,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-auipc/nobp": {
+  "cycles": 28,
+  "instret": 22,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-beq/bp": {
+  "cycles": 337,
+  "instret": 255,
+  "mispredicts": 40,
+  "loadStalls": 0
+ },
+ "rv32ui-beq/nobp": {
+  "cycles": 313,
+  "instret": 255,
+  "mispredicts": 28,
+  "loadStalls": 0
+ },
+ "rv32ui-bge/bp": {
+  "cycles": 373,
+  "instret": 273,
+  "mispredicts": 49,
+  "loadStalls": 0
+ },
+ "rv32ui-bge/nobp": {
+  "cycles": 349,
+  "instret": 273,
+  "mispredicts": 37,
+  "loadStalls": 0
+ },
+ "rv32ui-bgeu/bp": {
+  "cycles": 398,
+  "instret": 298,
+  "mispredicts": 49,
+  "loadStalls": 0
+ },
+ "rv32ui-bgeu/nobp": {
+  "cycles": 374,
+  "instret": 298,
+  "mispredicts": 37,
+  "loadStalls": 0
+ },
+ "rv32ui-blt/bp": {
+  "cycles": 337,
+  "instret": 255,
+  "mispredicts": 40,
+  "loadStalls": 0
+ },
+ "rv32ui-blt/nobp": {
+  "cycles": 313,
+  "instret": 255,
+  "mispredicts": 28,
+  "loadStalls": 0
+ },
+ "rv32ui-bltu/bp": {
+  "cycles": 362,
+  "instret": 280,
+  "mispredicts": 40,
+  "loadStalls": 0
+ },
+ "rv32ui-bltu/nobp": {
+  "cycles": 338,
+  "instret": 280,
+  "mispredicts": 28,
+  "loadStalls": 0
+ },
+ "rv32ui-bne/bp": {
+  "cycles": 341,
+  "instret": 255,
+  "mispredicts": 42,
+  "loadStalls": 0
+ },
+ "rv32ui-bne/nobp": {
+  "cycles": 317,
+  "instret": 255,
+  "mispredicts": 30,
+  "loadStalls": 0
+ },
+ "rv32ui-fence/bp": {
+  "cycles": 71,
+  "instret": 65,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-fence/nobp": {
+  "cycles": 71,
+  "instret": 65,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-jal/bp": {
+  "cycles": 29,
+  "instret": 19,
+  "mispredicts": 4,
+  "loadStalls": 0
+ },
+ "rv32ui-jal/nobp": {
+  "cycles": 29,
+  "instret": 19,
+  "mispredicts": 4,
+  "loadStalls": 0
+ },
+ "rv32ui-jalr/bp": {
+  "cycles": 109,
+  "instret": 79,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-jalr/nobp": {
+  "cycles": 109,
+  "instret": 79,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-lb/bp": {
+  "cycles": 249,
+  "instret": 217,
+  "mispredicts": 14,
+  "loadStalls": 2
+ },
+ "rv32ui-lb/nobp": {
+  "cycles": 237,
+  "instret": 217,
+  "mispredicts": 8,
+  "loadStalls": 2
+ },
+ "rv32ui-lbu/bp": {
+  "cycles": 249,
+  "instret": 217,
+  "mispredicts": 14,
+  "loadStalls": 2
+ },
+ "rv32ui-lbu/nobp": {
+  "cycles": 237,
+  "instret": 217,
+  "mispredicts": 8,
+  "loadStalls": 2
+ },
+ "rv32ui-ld_st/bp": {
+  "cycles": 1077,
+  "instret": 927,
+  "mispredicts": 2,
+  "loadStalls": 144
+ },
+ "rv32ui-ld_st/nobp": {
+  "cycles": 1077,
+  "instret": 927,
+  "mispredicts": 2,
+  "loadStalls": 144
+ },
+ "rv32ui-lh/bp": {
+  "cycles": 265,
+  "instret": 233,
+  "mispredicts": 14,
+  "loadStalls": 2
+ },
+ "rv32ui-lh/nobp": {
+  "cycles": 253,
+  "instret": 233,
+  "mispredicts": 8,
+  "loadStalls": 2
+ },
+ "rv32ui-lhu/bp": {
+  "cycles": 274,
+  "instret": 242,
+  "mispredicts": 14,
+  "loadStalls": 2
+ },
+ "rv32ui-lhu/nobp": {
+  "cycles": 262,
+  "instret": 242,
+  "mispredicts": 8,
+  "loadStalls": 2
+ },
+ "rv32ui-lui/bp": {
+  "cycles": 35,
+  "instret": 29,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-lui/nobp": {
+  "cycles": 35,
+  "instret": 29,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-lw/bp": {
+  "cycles": 279,
+  "instret": 247,
+  "mispredicts": 14,
+  "loadStalls": 2
+ },
+ "rv32ui-lw/nobp": {
+  "cycles": 267,
+  "instret": 247,
+  "mispredicts": 8,
+  "loadStalls": 2
+ },
+ "rv32ui-or/bp": {
+  "cycles": 518,
+  "instret": 452,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-or/nobp": {
+  "cycles": 488,
+  "instret": 452,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-ori/bp": {
+  "cycles": 199,
+  "instret": 169,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-ori/nobp": {
+  "cycles": 187,
+  "instret": 169,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-sb/bp": {
+  "cycles": 488,
+  "instret": 418,
+  "mispredicts": 34,
+  "loadStalls": 0
+ },
+ "rv32ui-sb/nobp": {
+  "cycles": 464,
+  "instret": 418,
+  "mispredicts": 22,
+  "loadStalls": 0
+ },
+ "rv32ui-sh/bp": {
+  "cycles": 541,
+  "instret": 471,
+  "mispredicts": 34,
+  "loadStalls": 0
+ },
+ "rv32ui-sh/nobp": {
+  "cycles": 517,
+  "instret": 471,
+  "mispredicts": 22,
+  "loadStalls": 0
+ },
+ "rv32ui-simple/bp": {
+  "cycles": 9,
+  "instret": 5,
+  "mispredicts": 1,
+  "loadStalls": 0
+ },
+ "rv32ui-simple/nobp": {
+  "cycles": 9,
+  "instret": 5,
+  "mispredicts": 1,
+  "loadStalls": 0
+ },
+ "rv32ui-sll/bp": {
+  "cycles": 523,
+  "instret": 457,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-sll/nobp": {
+  "cycles": 493,
+  "instret": 457,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-slli/bp": {
+  "cycles": 235,
+  "instret": 205,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-slli/nobp": {
+  "cycles": 223,
+  "instret": 205,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-slt/bp": {
+  "cycles": 489,
+  "instret": 423,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-slt/nobp": {
+  "cycles": 459,
+  "instret": 423,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-slti/bp": {
+  "cycles": 231,
+  "instret": 201,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-slti/nobp": {
+  "cycles": 219,
+  "instret": 201,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-sltiu/bp": {
+  "cycles": 231,
+  "instret": 201,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-sltiu/nobp": {
+  "cycles": 219,
+  "instret": 201,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-sltu/bp": {
+  "cycles": 489,
+  "instret": 423,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-sltu/nobp": {
+  "cycles": 459,
+  "instret": 423,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-sra/bp": {
+  "cycles": 542,
+  "instret": 476,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-sra/nobp": {
+  "cycles": 512,
+  "instret": 476,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-srai/bp": {
+  "cycles": 250,
+  "instret": 220,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-srai/nobp": {
+  "cycles": 238,
+  "instret": 220,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-srl/bp": {
+  "cycles": 536,
+  "instret": 470,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-srl/nobp": {
+  "cycles": 506,
+  "instret": 470,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-srli/bp": {
+  "cycles": 244,
+  "instret": 214,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-srli/nobp": {
+  "cycles": 232,
+  "instret": 214,
+  "mispredicts": 8,
+  "loadStalls": 0
+ },
+ "rv32ui-st_ld/bp": {
+  "cycles": 453,
+  "instret": 447,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-st_ld/nobp": {
+  "cycles": 453,
+  "instret": 447,
+  "mispredicts": 2,
+  "loadStalls": 0
+ },
+ "rv32ui-sub/bp": {
+  "cycles": 487,
+  "instret": 421,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-sub/nobp": {
+  "cycles": 457,
+  "instret": 421,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-sw/bp": {
+  "cycles": 548,
+  "instret": 478,
+  "mispredicts": 34,
+  "loadStalls": 0
+ },
+ "rv32ui-sw/nobp": {
+  "cycles": 524,
+  "instret": 478,
+  "mispredicts": 22,
+  "loadStalls": 0
+ },
+ "rv32ui-xor/bp": {
+  "cycles": 517,
+  "instret": 451,
+  "mispredicts": 32,
+  "loadStalls": 0
+ },
+ "rv32ui-xor/nobp": {
+  "cycles": 487,
+  "instret": 451,
+  "mispredicts": 17,
+  "loadStalls": 0
+ },
+ "rv32ui-xori/bp": {
+  "cycles": 201,
+  "instret": 171,
+  "mispredicts": 14,
+  "loadStalls": 0
+ },
+ "rv32ui-xori/nobp": {
+  "cycles": 189,
+  "instret": 171,
+  "mispredicts": 8,
+  "loadStalls": 0
+ }
+}

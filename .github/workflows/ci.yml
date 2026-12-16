@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    env:
+      EMSDK_VERSION: 7.0.3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator, Icarus and the RISC-V toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator iverilog gcc-riscv64-unknown-elf
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache Emscripten SDK
+        uses: actions/cache@v4
+        with:
+          path: emsdk
+          key: emsdk-${{ env.EMSDK_VERSION }}
+
+      - name: Install Emscripten
+        run: |
+          [ -d emsdk ] || git clone --depth 1 https://github.com/emscripten-core/emsdk.git
+          ./emsdk/emsdk install $EMSDK_VERSION
+          ./emsdk/emsdk activate $EMSDK_VERSION
+
+      - name: Install Node dependencies and headless Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: RTL unchanged from the CPU repository and lint clean
+        run: make check-rtl lint
+
+      - name: Build native simulator and WebAssembly module
+        run: |
+          source emsdk/emsdk_env.sh
+          make wasm native
+
+      - name: Test suite (assembler, disassembler, lock-step, random, tracker)
+        run: make test
+
+      - name: Bug injection (every injected bug must be detected)
+        run: make mutation
+
+      - name: End-to-end test in headless Chromium
+        run: make e2e
+
+      - name: Assemble the site
+        run: make site
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

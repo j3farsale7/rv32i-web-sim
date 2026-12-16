@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RV32I Pipeline Simulator</title>
+<meta name="description" content="Write RISC-V assembly and watch a 5-stage pipelined RV32I CPU execute it cycle by cycle. The CPU is the real Verilog RTL, compiled to WebAssembly with Verilator.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>RV32I Pipeline Simulator</h1>
+    <p>A 5-stage pipelined RISC-V CPU, compiled from Verilog to WebAssembly, checked against a reference model on every instruction.</p>
+  </div>
+  <nav class="links">
+    <a id="link-help" href="#help">How it works</a>
+  </nav>
+</header>
+
+<section class="toolbar" aria-label="Controls">
+  <label class="sel">Example
+    <select id="example"></select>
+  </label>
+  <button id="btn-random" title="Generate a random test program">Random program</button>
+  <span class="sep"></span>
+  <button id="btn-assemble" class="primary" title="Assemble and load (Ctrl+Enter)">Assemble &amp; load</button>
+  <button id="btn-reset" title="Reset the CPU (R)">Reset</button>
+  <button id="btn-step" title="Advance one clock cycle (S or Right arrow)">Step</button>
+  <button id="btn-step10" title="Advance 10 cycles">Step 10</button>
+  <button id="btn-run" title="Run or pause (Space)">Run</button>
+  <label class="sel">Speed
+    <select id="speed">
+      <option value="1">1 cycle/frame</option>
+      <option value="10">10 cycles/frame</option>
+      <option value="100" selected>100 cycles/frame</option>
+      <option value="10000">10k cycles/frame</option>
+      <option value="0">Maximum</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" id="predictor" checked> Branch predictor</label>
+  <span class="sep"></span>
+  <button id="btn-share" title="Copy a link to this program">Share link</button>
+  <span id="status" class="status idle">Loading...</span>
+</section>
+
+<main class="layout">
+  <section class="panel editor-panel">
+    <div class="panel-head">
+      <h2>Program</h2>
+      <span class="hint">Click a line number to set a breakpoint</span>
+    </div>
+    <div class="editor">
+      <div id="gutter" class="gutter" aria-hidden="true"></div>
+      <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Assembly source"></textarea>
+    </div>
+    <ul id="errors" class="errors"></ul>
+  </section>
+
+  <section class="panel pipe-panel">
+    <div class="panel-head">
+      <h2>Pipeline</h2>
+      <span id="cycle-label" class="hint"></span>
+    </div>
+    <div id="stages" class="stages"></div>
+    <div id="events" class="events"></div>
+    <div class="panel-head sub">
+      <h3>Pipeline diagram</h3>
+      <span class="hint">last 16 cycles; S = stall, X = flushed</span>
+    </div>
+    <div id="diagram" class="diagram"></div>
+  </section>
+
+  <section class="panel side-panel">
+    <div class="panel-head"><h2>Performance</h2></div>
+    <dl id="stats" class="stats"></dl>
+    <div id="verify" class="verify"></div>
+    <div class="panel-head sub"><h3>Console</h3><button id="btn-clear" class="small">Clear</button></div>
+    <pre id="console" class="console"></pre>
+  </section>
+
+  <section class="panel regs-panel">
+    <div class="panel-head">
+      <h2>Registers</h2>
+      <label class="check small"><input type="checkbox" id="reg-dec"> decimal</label>
+    </div>
+    <div id="regs" class="regs"></div>
+  </section>
+
+  <section class="panel mem-panel">
+    <div class="panel-head">
+      <h2>Memory</h2>
+      <label class="sel small">Address <input id="mem-addr" value="0x0" size="10"></label>
+      <select id="mem-jump" class="small"></select>
+    </div>
+    <div id="memory" class="memory"></div>
+  </section>
+</main>
+
+<section id="help" class="help panel">
+  <h2>How it works</h2>
+  <p>The CPU on this page is not a JavaScript model. It is the Verilog RTL of a 5-stage in-order RV32I pipeline (IF, ID, EX, MEM, WB) with full forwarding, a load-use interlock and a BTB plus 2-bit branch predictor. Verilator translates the RTL to C++, and Emscripten compiles that C++ to WebAssembly. Each click on <b>Step</b> is one rising clock edge of the real design.</p>
+  <p>Next to it runs an independent instruction-set simulator written from the RISC-V specification. Every instruction the CPU retires is compared with it (PC, instruction, destination register and value, store address, data and byte mask). The panel on the right shows the count, and the first mismatch if one ever happens.</p>
+  <p>Programs are assembled in the browser by an assembler that is tested byte for byte against GNU <code>as</code>. The system has 64 KiB of RAM at address 0, a console at <code>0x10000000</code> (store a byte to print it) and an exit register at <code>0x10000004</code> (store 1 to report PASS). The counters <code>cycle</code>, <code>instret</code> and <code>hpmcounter3..5</code> (mispredicts, load-use stalls, branches) can be read with <code>csrr</code>.</p>
+  <p><b>Keys:</b> Ctrl+Enter assemble, Space run or pause, S or Right arrow step, R reset.</p>
+</section>
+
+<footer class="foot">
+  <span>MIT licensed. CPU RTL from the rv32i-pipeline-cpu project.</span>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
